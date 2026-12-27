@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泳池场景道具脚本库 · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 6 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="phead">
+  <a class="back" href="index.html">← 返回首页</a>
+  <div class="kicker">poolrooms-props-blender</div>
+  <h1>泳池场景道具脚本库</h1>
+  <p class="lede">14 件泳池道具的 Blender 程序化建模脚本，跑一遍得到 FBX、预览图和 .blend</p>
+  <div class="tags"><span>Blender</span><span>Python</span><span>程序化建模</span></div>
+</section>
+<section class="cols">
+  <div class="readme"><h1>Poolrooms Props for Blender</h1>
+<p>用 Blender Python 脚本程序化生成的 14 件泳池主题道具：池梯、扶手转角、池沿压边、排水格栅、救生圈、门框、窗框、通风口、灯箱、标识牌、更衣凳、花洒、磨损瓷砖板。仓库里只有脚本和文档，在 Blender 里跑一遍就能得到 FBX、预览图和 <code>.blend</code>，可以直接导入 Unreal 或其他 DCC。</p>
+<p>几何、材质、灯光、渲染、导出全部写在 <code>_lib/pool_lib.py</code> 里，每个资产只是一个几十行的脚本；改参数重跑就能得到新的变体。</p>
+<h2>资产（14 件，合计 29514 三角面）</h2>
+<table><thead><tr><th>资产</th><th>分组</th><th>尺寸 L×W×H (m)</th><th>三角面</th><th>材质槽</th><th>枢轴 / 放置</th></tr></thead><tbody><tr><td><code>SM_CopingTrim</code></td><td>池件</td><td>1.00 × 0.38 × 0.06</td><td>1296</td><td>Groove, Tile_Coping</td><td>池沿整圈；1.0 m 模块沿 X 重复，顶面高出甲板 0.055</td></tr><tr><td><code>SM_DrainGrate</code></td><td>池件</td><td>0.60 × 0.60 × 0.06</td><td>1720</td><td>Stainless</td><td>深池池底/池边排水点；底面 z=0 落在池底铺面</td></tr><tr><td><code>SM_HandrailBend</code></td><td>池件</td><td>0.69 × 0.69 × 0.92</td><td>3096</td><td>Stainless</td><td>池沿转角；转角点落在地面 z=0，两臂沿 +X/+Y 拼接直扶手</td></tr><tr><td><code>SM_LifeRing</code></td><td>池件</td><td>0.79 × 0.13 × 0.79</td><td>3164</td><td>LifeRing_Red, LifeRing_White, MountPlate, Stainless</td><td>池边墙面；挂板贴墙 y=0，环心 z=1.30</td></tr><tr><td><code>SM_PoolLadder</code></td><td>池件</td><td>0.71 × 0.56 × 1.51</td><td>4936</td><td>Rubber, Stainless</td><td>池壁；池壁面 y=0、池沿 z=0，朝 -y 伸入水中</td></tr><tr><td><code>SM_DoorFrameDouble</code></td><td>开口</td><td>2.40 × 0.28 × 2.90</td><td>2176</td><td>Glass, Paint_White, Stainless, Tile_Threshold</td><td>储物间/更衣室门洞；洞口底边中心为原点，墙体 y=0</td></tr><tr><td><code>SM_VentGrille</code></td><td>开口</td><td>1.20 × 0.60 × 0.06</td><td>1136</td><td>Paint_White, Stainless</td><td>天花通风；框中心贴天花面 z=0，本体内嵌 +z</td></tr><tr><td><code>SM_WindowFrameLarge</code></td><td>开口</td><td>2.60 × 0.12 × 2.53</td><td>1680</td><td>Glass, Groove, Paint_White, Tile_Sill</td><td>2.6×2.4 大窗；洞口底边中心为原点，窗台标高按空间给</td></tr><tr><td><code>SM_WindowFrameSmall</code></td><td>开口</td><td>1.20 × 0.08 × 0.93</td><td>628</td><td>Glass, Paint_White, Tile_Sill</td><td>1.2×0.9 高窗；洞口底边中心为原点</td></tr><tr><td><code>SM_LightBox</code></td><td>灯具</td><td>1.20 × 0.18 × 0.11</td><td>1024</td><td>Acrylic_Lit, Paint_Housing, Stainless</td><td>天花；扩散板与天花齐平 z=0，壳体嵌入 +z（可做 RectLight 替代）</td></tr><tr><td><code>SM_SignPoolRules</code></td><td>标识</td><td>0.60 × 0.09 × 0.90</td><td>2100</td><td>Paint_Ceramic, Paint_Charcoal, Paint_LineLight, Paint_Navy, Paint_Red, Stainless</td><td>池边墙面；板底边中心为原点，牌面距墙 0.05</td></tr><tr><td><code>SM_LockerBench</code></td><td>陈设</td><td>1.80 × 0.39 × 0.45</td><td>660</td><td>Paint_SlatWhite, Rubber, Stainless</td><td>更衣间地面；底面中心 z=0，沿 X 1.8 m</td></tr><tr><td><code>SM_ShowerSet</code></td><td>陈设</td><td>0.20 × 0.38 × 1.14</td><td>4656</td><td>Ceramic, Rubber, Stainless</td><td>淋浴间墙面；墙面 y=0、地面 z=0，凸出 +y</td></tr><tr><td><code>SM_TilePanelWorn</code></td><td>表面</td><td>2.00 × 0.04 × 2.00</td><td>1242</td><td>Paint_Concrete, Tile_Alt, Tile_Dirty, Tile_Worn</td><td>任一墙面局部替换；左下角为原点，向 +x/+z 铺 2×2 m</td></tr></tbody></table>
+<p>机器可读版本由 <code>_lib/build_manifest.py</code> 生成：<code>manifest.json</code> / <code>manifest.csv</code>（尺寸、面数、材质槽、枢轴、放置说明）。</p>
+<h2>目录</h2>
+<pre class='code'><code>_lib/pool_lib.py         共享库：材质 / 几何 / 灯光 / 渲染 / FBX 导出 / 命名
+_lib/CONVENTIONS.md      建模约定（单位、枢轴、材质命名、面数预算、脚本骨架）
+_lib/build_manifest.py   从 Logs/*.log 汇总 manifest.json / manifest.csv
+_lib/validate_fbx.py     FBX 回读校验（单网格、尺寸、材质槽）
+_lib/contact_sheet.ps1   把 Previews 拼成 contact_sheet.png
+Scripts/aNN_*.py         一个资产一个脚本</code></pre>
+<p>运行脚本后会在仓库根目录生成下面这些产物（42 个文件，约 17.5 MB，不随仓库分发；<code>Meshes/</code>、<code>Previews/</code>、<code>Blend/</code> 已写进 <code>.gitignore</code>）：</p>
+<pre class='code'><code>Meshes/SM_*.fbx          导出结果（-Z forward / Y up，米制 1:1）
+Previews/SM_*.png        Cycles 棚拍预览（1200×900）
+Blend/SM_*.blend         Blender 源文件
+Logs/*.log               每个脚本的运行日志
+manifest.json / .csv     资产清单
+contact_sheet.png        14 件道具拼版预览</code></pre>
+<h2>用法</h2>
+<p>需要 Blender（资产在 Blender 5.3 上生成，脚本只用基础 <code>bpy</code> 接口）。</p>
+<pre class='code'><code># 重新生成某个资产（幂等，覆盖同名 FBX / PNG / blend）
+&amp; "&lt;blender.exe&gt;" -b --factory-startup --python "Scripts\a01_pool_ladder.py"
+
+# 重建清单 + 拼版预览
+&amp; "&lt;blender.exe&gt;" -b --factory-startup --python "_lib\build_manifest.py"
+powershell -ExecutionPolicy Bypass -File "_lib\contact_sheet.ps1"
+
+# 回读校验（导入每个 FBX，对照清单的尺寸）
+&amp; "&lt;blender.exe&gt;" -b --factory-startup --python "_lib\validate_fbx.py"</code></pre>
+<p>清单是从 <code>Logs/*.log</code> 里每个脚本打印的 <code>ASSET_JSON {...}</code> 那一行汇总出来的，所以先跑资产脚本（输出重定向到 <code>Logs/</code>，写法见 <code>_lib/CONVENTIONS.md</code>），再重建清单和校验。</p>
+<p>新增资产：照 <code>Scripts/a01_pool_ladder.py</code> 的骨架写，共享函数都在 <code>_lib/pool_lib.py</code>，约定见 <code>_lib/CONVENTIONS.md</code>。单件预览约 10~15 秒（Cycles CPU，56 samples）。</p>
+<h2>导入 UE 的材质槽</h2>
+<p>Blender 里的材质槽只是<strong>通道占位名</strong>（<code>M_Tile_*</code>、<code>M_Stainless</code>、<code>M_Paint_*</code>……），导入后按名字映射到自己的材质即可，不必一槽一槽新建。常用的归并方式：</p>
+<table><thead><tr><th>源材质</th><th>建议</th></tr></thead><tbody><tr><td><code>M_Tile_Coping</code> <code>M_Tile_Sill</code> <code>M_Tile_Threshold</code> <code>M_Tile_Alt</code> <code>M_Tile_Dirty</code> <code>M_Tile_Worn</code></td><td>复用工程里的瓷砖材质；<code>_Dirty</code> / <code>_Worn</code> 可做成参数变体</td></tr><tr><td><code>M_Stainless</code> <code>M_MountPlate</code></td><td>复用金属材质</td></tr><tr><td><code>M_Paint_White</code> <code>M_Paint_Housing</code> <code>M_Paint_SlatWhite</code> <code>M_Paint_Ceramic</code> <code>M_Paint_Concrete</code> <code>M_Paint_Charcoal</code> <code>M_Paint_Navy</code> <code>M_Paint_Red</code> <code>M_Paint_LineLight</code> <code>M_Groove</code> <code>M_LifeRing_White</code> <code>M_LifeRing_Red</code></td><td>一个可调 BaseColor 的漆面母材质 + 多个实例（Roughness 0.45）</td></tr><tr><td><code>M_Glass</code></td><td>玻璃：Opacity 0.35、Roughness 0.02、Two Sided</td></tr><tr><td><code>M_Acrylic_Lit</code></td><td>自发光亚克力（Emissive 3~8），灯箱位置补一盏 RectLight</td></tr><tr><td><code>M_Rubber</code> <code>M_Ceramic</code></td><td>同名材质（Roughness 0.6 / 0.2）</td></tr></tbody></table>
+<h2>约定摘要</h2>
+<ul><li>单位米、Z 向上；池面 z=0，普通地面 z=-0.35，深池底 z=-1.8</li><li>枢轴：落地件底面中心、墙挂件墙面 y=0、天花件天花面 z=0、池底件安装面 z=0</li><li>单个资产 ≤ 4000 三角面（英雄件上限 6000）；单个资产 = 1 个合并网格，多材质槽</li><li>FBX 统一 <code>-Z forward / Y up / FBX_SCALE_UNITS</code>；UV 是 1 UV = 1 m 的盒式投射</li></ul>
+<h2>隐私说明</h2>
+<p>本仓库只包含脚本和文档，<strong>不包含任何个人数据</strong>、账号信息或第三方工程资产。脚本里没有任何本机绝对路径；<code>build_manifest.py</code> 写进 <code>manifest.json</code> 的路径都是相对仓库根目录的；<code>Logs/</code> 由 <code>.gitignore</code> 忽略。</p>
+<h2>License</h2>
+<p>MIT</p></div>
+  <aside class="side">
+    <div class="box">
+      <h3>文件（22）</h3>
+      <ul class="tree"><li><a href="#" data-repo="poolrooms-props-blender" data-file=".gitignore" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/.gitignore">.gitignore</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="LICENSE" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/LICENSE">LICENSE</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="README.md" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/README.md">README.md</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a01_pool_ladder.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a01_pool_ladder.py">Scripts/a01_pool_ladder.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a02_door_frame_double.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a02_door_frame_double.py">Scripts/a02_door_frame_double.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a02_handrail_bend.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a02_handrail_bend.py">Scripts/a02_handrail_bend.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a02_light_box.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a02_light_box.py">Scripts/a02_light_box.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a03_drain_grate.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a03_drain_grate.py">Scripts/a03_drain_grate.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a03_sign_pool_rules.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a03_sign_pool_rules.py">Scripts/a03_sign_pool_rules.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a03_window_frame_large.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a03_window_frame_large.py">Scripts/a03_window_frame_large.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a04_locker_bench.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a04_locker_bench.py">Scripts/a04_locker_bench.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a04_shower_set.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a04_shower_set.py">Scripts/a04_shower_set.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a04_window_frame_small.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a04_window_frame_small.py">Scripts/a04_window_frame_small.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a05_life_ring.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a05_life_ring.py">Scripts/a05_life_ring.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a05_tile_panel_worn.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a05_tile_panel_worn.py">Scripts/a05_tile_panel_worn.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/a05_vent_grille.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/a05_vent_grille.py">Scripts/a05_vent_grille.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="Scripts/c01_coping_trim.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/Scripts/c01_coping_trim.py">Scripts/c01_coping_trim.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="_lib/CONVENTIONS.md" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/_lib/CONVENTIONS.md">_lib/CONVENTIONS.md</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="_lib/build_manifest.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/_lib/build_manifest.py">_lib/build_manifest.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="_lib/contact_sheet.ps1" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/_lib/contact_sheet.ps1">_lib/contact_sheet.ps1</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="_lib/pool_lib.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/_lib/pool_lib.py">_lib/pool_lib.py</a></li><li><a href="#" data-repo="poolrooms-props-blender" data-file="_lib/validate_fbx.py" data-raw="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/_lib/validate_fbx.py">_lib/validate_fbx.py</a></li></ul>
+      <p class="hint">点文件名可在线预览（源码实时读取自 GitHub）；完整文件与提交历史请到仓库查看。</p>
+      <a class="btn" href="https://raw.githubusercontent.com/cnGRT/poolrooms-props-blender/main/README.md" target="_blank" rel="noopener">下载 README</a>
+      <a class="btn" style="display:block;margin-top:8px;text-align:center" href="https://github.com/cnGRT/poolrooms-props-blender" target="_blank" rel="noopener">在 GitHub 查看仓库 ↗</a>
+    </div>
+    <div class="box soft">
+      <h3>协议</h3>
+      <p>MIT。可自由使用、修改、商用，保留版权声明即可。</p>
+    </div>
+  </aside>
+</section>
+<section class="viewer" id="viewer" hidden>
+  <div class="vhead"><span id="vtitle"></span><button id="vclose">关闭 ✕</button></div>
+  <pre id="vcode"></pre>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
