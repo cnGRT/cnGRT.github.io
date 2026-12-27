@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 3 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="on">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="hero">
+  <div class="kicker">OPEN SOURCE · 2026</div>
+  <h1>今年做的几个通用小工具，<br>整理干净后放出来</h1>
+  <p class="lede">三个可以单独拿去用的脚本项目：Apple 健康导出解析、日志报错归类、Visio 流程图生成。全部只依赖 Python 标准库或系统自带能力，不含任何个人数据。</p>
+  <div class="stats">
+    <div><b>3</b><span>个开源项目</span></div>
+    <div><b>18</b><span>个公开文件</span></div>
+    <div><b>MIT</b><span>宽松协议</span></div>
+  </div>
+</section>
+<section class="grid"><a class="card" href="p-apple-health-export-parser.html">
+  <div class="card-id">apple-health-export-parser</div>
+  <h2>Apple 健康导出解析器</h2>
+  <p class="desc">把 Apple 健康的 export.xml 拆成 30+ 张结构化 CSV</p>
+  <div class="tags"><span>Python</span><span>stdlib</span><span>数据归档</span></div>
+  <div class="card-foot"><span>4 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a><a class="card" href="p-log-error-summarizer.html">
+  <div class="card-id">log-error-summarizer</div>
+  <h2>日志报错归类汇总器</h2>
+  <p class="desc">按「错误类型 × 日期」把散落的 .log 汇成一张表</p>
+  <div class="tags"><span>Python</span><span>CLI</span><span>日志分析</span></div>
+  <div class="card-foot"><span>4 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a><a class="card" href="p-visio-flowchart-generator.html">
+  <div class="card-id">visio-flowchart-generator</div>
+  <h2>Visio 流程图生成器</h2>
+  <p class="desc">用纯 Python 或 VBA 生成形状可编辑的 .vsdx</p>
+  <div class="tags"><span>Python</span><span>VBA</span><span>OpenXML</span></div>
+  <div class="card-foot"><span>10 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a></section>
+<section class="privacy" id="privacy">
+  <h2>关于隐私</h2>
+  <p>这批内容在发布前做过逐文件脱敏：删掉了脚本里写死的个人健康统计与设备昵称，把硬编码的个人路径改成相对路径、环境变量或运行时生成；主来源设备名改成可配置参数。</p>
+  <ul>
+    <li>不包含姓名、学籍、院校等身份标识</li>
+    <li>不包含健康数据、饮食/运动/屏幕时长记录或任何原始导出数据</li>
+    <li>不包含密钥、访问凭据、邮箱等敏感配置</li>
+    <li>不包含第三方版权内容（讲座逐字稿、真题全文、他人项目摘录）</li>
+  </ul>
+  <p>每个项目的运行时产物（CSV、.vsdx 等）都由 .gitignore 忽略，仓库与本站只放代码和文档。</p>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
