@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visio 流程图生成器 · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 3 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="phead">
+  <a class="back" href="index.html">← 返回首页</a>
+  <div class="kicker">visio-flowchart-generator</div>
+  <h1>Visio 流程图生成器</h1>
+  <p class="lede">用纯 Python 或 VBA 生成形状可编辑的 .vsdx</p>
+  <div class="tags"><span>Python</span><span>VBA</span><span>OpenXML</span></div>
+</section>
+<section class="cols">
+  <div class="readme"><h1>Visio Flowchart Generator</h1>
+<p>用 Python 直接生成 <strong>形状完全可编辑</strong> 的 Visio <code>.vsdx</code> 流程图，不用装 Visio、不用 COM 自动化。</p>
+<p>最初用于「计算机组成原理」实验二：原码一位乘法、原码恢复余数除法的算法流程图。四条路线都保留下来，可按需要选用。</p>
+<h2>仓库内容</h2>
+<table><thead><tr><th>文件</th><th>做法</th></tr></thead><tbody><tr><td><code>make_vsdx.py</code></td><td>用标准库 <code>zipfile</code> 从头拼出 vsdx（OpenXML 包），写入 page1.xml 的 Shape / Cell 节点</td></tr><tr><td><code>make_visio_flowcharts.py</code></td><td>另一版构建脚本，形状与连线定义更集中</td></tr><tr><td><code>gen_vsdx2.py</code></td><td>以一份真实 Visio 生成的 <code>sample.vsdx</code> 为底版，只替换 page1.xml</td></tr><tr><td><code>gen_vba.py</code></td><td>生成供 Visio VBE 导入的 <code>.bas</code>（GBK 编码），由 Visio 原生绘制并另存为 vsdx</td></tr><tr><td><code>examples/</code></td><td>两张 SVG 成品预览 + 一份可读的 VBA 宏副本</td></tr></tbody></table>
+<h2>用法</h2>
+<pre class='code'><code># 路线 A：纯 Python 直接产出 .vsdx
+python make_vsdx.py
+
+# 路线 B：需要 sample.vsdx 底版时，放到脚本同目录或设置环境变量
+set VSDX_SAMPLE=C:\path\to\sample.vsdx
+python gen_vsdx2.py
+
+# 路线 C：生成 VBA 宏（GBK），导入 Visio VBE 后运行 MakeAll
+python gen_vba.py</code></pre>
+<p>VBA 宏把文件保存到用户目录下的 <code>visio-flowcharts/</code>，由 <code>OutDir()</code> 生成，不含任何硬编码的个人路径。</p>
+<blockquote><code>examples/make_flowchart_macro.bas</code> 是 UTF-8 的可读副本；要直接导入 Visio VBE，请运行 <code>python gen_vba.py</code> 生成 GBK 编码版本（中文字符在 VBE 里需要 ANSI/GBK）。</blockquote>
+<p>生成的 <code>.vsdx</code> 默认被 <code>.gitignore</code> 忽略；<code>examples/</code> 里的两张 SVG 可直接用浏览器打开预览效果。</p>
+<h2>原理速记</h2>
+<p><code>.vsdx</code> 本质是一个 zip 包：<code>visio/pages/page1.xml</code> 里每个 <code>&lt;Shape&gt;</code> 用 <code>&lt;Cell N="PinX" V="..."/&gt;</code> 这类节点描述位置、尺寸、填充与文字，用 <code>&lt;Section N="Geometry"&gt;</code> 描述线段。只要按规范写出这些节点，Visio 打开后每个形状都能单独选中、拖动、改文字，而不是一张死图。</p>
+<h2>隐私说明</h2>
+<p>本仓库只包含代码与文档，<strong>不包含任何个人数据</strong>。运行时生成的 CSV / 图形文件默认被 <code>.gitignore</code> 忽略，请勿把数据文件、日志原文件或包含身份信息的文件提交到公开仓库。</p>
+<h2>License</h2>
+<p>MIT</p></div>
+  <aside class="side">
+    <div class="box">
+      <h3>文件（10）</h3>
+      <ul class="tree"><li><a href="#" data-repo="visio-flowchart-generator" data-file=".gitignore">.gitignore</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="LICENSE">LICENSE</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="README.md">README.md</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="examples/division-flowchart.svg">examples/division-flowchart.svg</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="examples/make_flowchart_macro.bas">examples/make_flowchart_macro.bas</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="examples/multiplication-flowchart.svg">examples/multiplication-flowchart.svg</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="gen_vba.py">gen_vba.py</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="gen_vsdx2.py">gen_vsdx2.py</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="make_visio_flowcharts.py">make_visio_flowcharts.py</a></li><li><a href="#" data-repo="visio-flowchart-generator" data-file="make_vsdx.py">make_vsdx.py</a></li></ul>
+      <p class="hint">点文件名可在线预览，右键另存或点下方按钮下载。</p>
+      <a class="btn" href="files/visio-flowchart-generator/README.md" download>下载 README</a>
+    </div>
+    <div class="box soft">
+      <h3>协议</h3>
+      <p>MIT。可自由使用、修改、商用，保留版权声明即可。</p>
+    </div>
+  </aside>
+</section>
+<section class="viewer" id="viewer" hidden>
+  <div class="vhead"><span id="vtitle"></span><button id="vclose">关闭 ✕</button></div>
+  <pre id="vcode"></pre>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
