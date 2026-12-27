@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日志报错归类汇总器 · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 3 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="phead">
+  <a class="back" href="index.html">← 返回首页</a>
+  <div class="kicker">log-error-summarizer</div>
+  <h1>日志报错归类汇总器</h1>
+  <p class="lede">按「错误类型 × 日期」把散落的 .log 汇成一张表</p>
+  <div class="tags"><span>Python</span><span>CLI</span><span>日志分析</span></div>
+</section>
+<section class="cols">
+  <div class="readme"><h1>Log Error Summarizer</h1>
+<p>把一堆散落在各版本目录里的 <code>.log</code>，按「错误类型 × 日期」归类成一张 CSV 表。</p>
+<p>原本是为某个 Windows 桌面应用写的：日志分散在多个版本目录的 <code>Runtime/Logs/</code> 下，文件名带日期，需要快速看出哪类报错在哪几天集中出现。规则表是纯文本配置，改成自己项目的日志关键词即可复用。</p>
+<h2>特性</h2>
+<ul><li>只读扫描，不修改、不删除任何日志文件，也不读取授权类文件</li><li><code>RULES</code> 按「大类 / 类型名 / 关键词列表」定义，匹配顺序即优先级，每行只归入一类</li><li>自动从文件名提取日期，输出 CSV 带各大类小计与总计</li><li>内置 <code>EXPLAIN_RE</code>，先剥离日志里固定的说明文字，避免把正常说明误判成报错</li><li>CSV 为 UTF-8 带 BOM，Excel 可直接打开</li></ul>
+<h2>用法</h2>
+<pre class='code'><code>python log_error_summary.py --root ./logs --out summary.csv</code></pre>
+<p><code>--root</code> 默认为当前目录，脚本递归查找 <code>**/Runtime/Logs/*.log</code>；<code>--out</code> 默认为脚本同目录下的 <code>log_error_summary.csv</code>。</p>
+<p>输出示例列：<code>大类, 类型, 12/01, 12/02, ..., 合计</code>，末尾附各大类小计与总计行。</p>
+<h2>适配自己的项目</h2>
+<p>改 <code>RULES</code> 里的关键词即可；<code>collect_log_files()</code> 里的目录模式（<code>**/Runtime/Logs/*.log</code>）和 <code>DATE_RE</code>（文件名中的 8 位日期）也可以按需调整。</p>
+<h2>隐私说明</h2>
+<p>本仓库只包含代码与文档，<strong>不包含任何个人数据</strong>。运行时生成的 CSV / 图形文件默认被 <code>.gitignore</code> 忽略，请勿把数据文件、日志原文件或包含身份信息的文件提交到公开仓库。</p>
+<h2>License</h2>
+<p>MIT</p></div>
+  <aside class="side">
+    <div class="box">
+      <h3>文件（4）</h3>
+      <ul class="tree"><li><a href="#" data-repo="log-error-summarizer" data-file=".gitignore">.gitignore</a></li><li><a href="#" data-repo="log-error-summarizer" data-file="LICENSE">LICENSE</a></li><li><a href="#" data-repo="log-error-summarizer" data-file="README.md">README.md</a></li><li><a href="#" data-repo="log-error-summarizer" data-file="log_error_summary.py">log_error_summary.py</a></li></ul>
+      <p class="hint">点文件名可在线预览，右键另存或点下方按钮下载。</p>
+      <a class="btn" href="files/log-error-summarizer/README.md" download>下载 README</a>
+    </div>
+    <div class="box soft">
+      <h3>协议</h3>
+      <p>MIT。可自由使用、修改、商用，保留版权声明即可。</p>
+    </div>
+  </aside>
+</section>
+<section class="viewer" id="viewer" hidden>
+  <div class="vhead"><span id="vtitle"></span><button id="vclose">关闭 ✕</button></div>
+  <pre id="vcode"></pre>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
