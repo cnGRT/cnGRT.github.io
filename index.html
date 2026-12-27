@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>首页 · 2026 开源工具集</title>
-<meta name="description" content="2026 年做的 3 个通用小工具，已脱敏，公开可复用。">
+<meta name="description" content="2026 年做的 6 个通用小工具，已脱敏，公开可复用。">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,10 +18,10 @@
 <section class="hero">
   <div class="kicker">OPEN SOURCE · 2026</div>
   <h1>今年做的几个通用小工具，<br>整理干净后放出来</h1>
-  <p class="lede">三个可以单独拿去用的脚本项目：Apple 健康导出解析、日志报错归类、Visio 流程图生成。全部只依赖 Python 标准库或系统自带能力，不含任何个人数据。</p>
+  <p class="lede">六个可以单独拿去用的项目：Apple 健康导出解析、日志报错归类、Visio 流程图生成、屏幕时长采集、拍照记饮食、泳池场景道具脚本库。全部只依赖 Python 标准库、系统自带能力或 Blender，不含任何个人数据。</p>
   <div class="stats">
-    <div><b>3</b><span>个开源项目</span></div>
-    <div><b>18</b><span>个公开文件</span></div>
+    <div><b>6</b><span>个开源项目</span></div>
+    <div><b>56</b><span>个公开文件</span></div>
     <div><b>MIT</b><span>宽松协议</span></div>
   </div>
 </section>
@@ -43,6 +43,24 @@
   <p class="desc">用纯 Python 或 VBA 生成形状可编辑的 .vsdx</p>
   <div class="tags"><span>Python</span><span>VBA</span><span>OpenXML</span></div>
   <div class="card-foot"><span>10 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a><a class="card" href="p-screen-time-mail-csv.html">
+  <div class="card-id">screen-time-mail-csv</div>
+  <h2>屏幕时长邮件转 CSV</h2>
+  <p class="desc">iPhone 快捷指令把屏幕时长发到邮箱，脚本收信整理成两张 CSV</p>
+  <div class="tags"><span>Python</span><span>stdlib</span><span>iOS 快捷指令</span></div>
+  <div class="card-foot"><span>8 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a><a class="card" href="p-diet-photo-mail-csv.html">
+  <div class="card-id">diet-photo-mail-csv</div>
+  <h2>拍照记饮食：邮件转 CSV</h2>
+  <p class="desc">拍一张餐盘照片发邮件，视觉模型估算营养并写入 CSV</p>
+  <div class="tags"><span>Python</span><span>IMAP</span><span>视觉模型</span></div>
+  <div class="card-foot"><span>8 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
+</a><a class="card" href="p-poolrooms-props-blender.html">
+  <div class="card-id">poolrooms-props-blender</div>
+  <h2>泳池场景道具脚本库</h2>
+  <p class="desc">14 件泳池道具的 Blender 程序化建模脚本，跑一遍得到 FBX、预览图和 .blend</p>
+  <div class="tags"><span>Blender</span><span>Python</span><span>程序化建模</span></div>
+  <div class="card-foot"><span>22 个文件 · MIT</span><span class="arrow">查看项目 →</span></div>
 </a></section>
 <section class="privacy" id="privacy">
   <h2>关于隐私</h2>
@@ -53,7 +71,8 @@
     <li>不包含密钥、访问凭据、邮箱等敏感配置</li>
     <li>不包含第三方版权内容（讲座逐字稿、真题全文、他人项目摘录）</li>
   </ul>
-  <p>每个项目的运行时产物（CSV、.vsdx 等）都由 .gitignore 忽略，仓库与本站只放代码和文档。</p>
+  <p>新增的三个仓库同样逐文件检查过：屏幕时长、拍照记饮食两个仓库只有脚本和配置模板，邮箱、授权码、API Key 都是占位符；泳池道具库只有自己写的 Blender 脚本，不含第三方模型或贴图。</p>
+  <p>每个项目的运行时产物（CSV、.vsdx、导出的 FBX / 预览图 / .blend 等）都由 .gitignore 忽略，仓库与本站只放代码和文档。</p>
 </section>
 
 <footer class="foot">

@@ -3,7 +3,7 @@ document.addEventListener('click', async function(e){
   if(!a) return;
   e.preventDefault();
   const repo = a.dataset.repo, file = a.dataset.file;
-  const url = 'files/' + repo + '/' + file;
+  const url = a.dataset.raw || ('files/' + repo + '/' + file);
   const box = document.getElementById('viewer');
   try{
     const r = await fetch(url);
