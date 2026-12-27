@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拍照记饮食：邮件转 CSV · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 6 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="phead">
+  <a class="back" href="index.html">← 返回首页</a>
+  <div class="kicker">diet-photo-mail-csv</div>
+  <h1>拍照记饮食：邮件转 CSV</h1>
+  <p class="lede">拍一张餐盘照片发邮件，视觉模型估算营养并写入 CSV</p>
+  <div class="tags"><span>Python</span><span>IMAP</span><span>视觉模型</span></div>
+</section>
+<section class="cols">
+  <div class="readme"><h1>Diet Photo Mail CSV</h1>
+<p>拍一张餐盘照片，自动变成「热量 + 三大营养素」表格：iPhone 快捷指令拍照并发一封主题为 <code>Diet</code> 的邮件，电脑脚本收信、把照片交给视觉模型估算营养、写入两张 CSV。</p>
+<p>原本是给自己做的最低摩擦饮食记录：手机上不选餐次、不填表，拍完就把手机放下；餐次按邮件时间自动归类。</p>
+<h2>原理</h2>
+<pre class='code'><code>iPhone 快捷指令「记一餐」（拍摄照片 → 发送电子邮件，主题 Diet）
+   ↓ 邮箱 IMAP
+电脑脚本每 5 分钟收一次
+   ↓ 照片转 JPEG（最长边 1100px，支持 HEIC）
+视觉模型估算 食物 / 重量 / 热量 / 蛋白质 / 碳水 / 脂肪
+   ↓
+饮食记录.csv + 饮食每日汇总.csv</code></pre>
+<h2>特性</h2>
+<ul><li>手机端只有两个动作：拍照、发邮件；餐次按邮件时间自动归类（04:30–10:30 早餐｜10:30–15:00 午餐｜15:00–21:30 晚餐｜其余加餐）</li><li>按邮件 <code>Message-ID</code> 去重，不依赖未读状态：同一封邮件重跑不会重复记账，手机上点开过也不影响</li><li>网络或 5xx 错误不标已读，下一轮自动重试；没照片、Key 错误这类永久错误写进 <code>错误日志.txt</code> 并标已读，避免死循环</li><li>照片和模型原始返回都留档（<code>原图/</code>、<code>原始返回/</code>），方便人工核对</li><li>附送 <code>food_variety.py</code>：按「食物摘要」统计每周吃了多少种食物、是否达到 25 种，未收录的片段会单独列出来待复核</li></ul>
+<h2>依赖</h2>
+<ul><li>Python 3（在 3.13 上运行）</li><li><code>pip install pillow pillow-heif</code>：处理 HEIC 和缩放；没装也能跑 JPEG/PNG</li><li>一个支持图片输入的视觉模型 API Key。默认对接火山方舟的 OpenAI 兼容接口（<code>/api/v3/chat/completions</code>），改 <code>config.json</code> 里的 <code>方舟接口</code> 和 <code>方舟模型</code> 就能换成别家</li></ul>
+<h2>用法</h2>
+<h3>1. 邮箱开启 IMAP</h3>
+<p>以 QQ 邮箱为例：mail.qq.com → 设置 → 账户 → 开启 IMAP/SMTP → 短信验证 → 拿到 16 位授权码（不是登录密码）。</p>
+<h3>2. 配置</h3>
+<pre class='code'><code>cp config.example.json config.json</code></pre>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>邮箱地址</code> / <code>授权码</code> / <code>IMAP服务器</code></td><td>收信用</td></tr><tr><td><code>饮食主题关键词</code></td><td>默认 <code>Diet</code>，邮件主题必须以它开头</td></tr><tr><td><code>方舟APIKey</code></td><td>视觉模型的 API Key</td></tr><tr><td><code>方舟模型</code></td><td>模型 ID，例如 <code>doubao-seed-2-2-turbo-261215</code></td></tr><tr><td><code>方舟接口</code></td><td>OpenAI 兼容的 chat/completions 地址</td></tr><tr><td><code>饮食提示词</code></td><td>可选，覆盖脚本里的默认提示词</td></tr></tbody></table>
+<h3>3. iPhone 快捷指令</h3>
+<p>新建快捷指令「记一餐」：</p>
+<ol><li>拍摄照片</li><li>发送电子邮件：收件人填自己的邮箱，主题只写 <code>Diet</code>，关闭「显示编写表单」</li></ol>
+<p>可选：设置 → 辅助功能 → 触控 → 轻点背面 → 轻点两下 → 选「记一餐」。</p>
+<h3>4. 电脑端</h3>
+<pre class='code'><code>python diet_mail.py       # 收邮件 → 识别 → 写 CSV
+pythonw monitor.pyw       # 常驻监控，每 5 分钟跑一轮（无黑窗口）
+python food_variety.py    # 可选：食物种类统计</code></pre>
+<p>开机自启：把 <code>autostart.vbs</code> 的快捷方式放进启动文件夹（Win+R → <code>shell:startup</code>），需要 <code>pythonw</code> 在 PATH 里。</p>
+<h3>输出</h3>
+<table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td><code>饮食记录.csv</code></td><td>每餐一行：日期, 时间, 餐次, 食物摘要, 估重g, 热量kcal, 蛋白质g, 碳水g, 脂肪g, 原图文件, 邮件ID</td></tr><tr><td><code>饮食每日汇总.csv</code></td><td>每天一行：日期, 餐次条数, 总热量kcal, 总蛋白质g, 总碳水g, 总脂肪g</td></tr><tr><td><code>原图/</code></td><td>转好的 JPEG（<code>日期_餐次_时分秒.jpg</code>）</td></tr><tr><td><code>原始返回/</code></td><td>模型原始返回文本</td></tr><tr><td><code>错误日志.txt</code> / <code>已处理邮件.txt</code> / <code>运行日志.txt</code></td><td>失败记录 / 去重用的邮件 ID / 运行记录</td></tr></tbody></table>
+<h2>关于营养估算</h2>
+<p>数值是模型看着照片估的，不是称重结果：估重按常见份量算并计入烹调油，误差不小，酱料和油量最不准。用来观察趋势够用，不能替代营养师或称重计算。识别不准时可以直接改 <code>饮食记录.csv</code> 里的食物摘要，或换一张更清晰的照片。</p>
+<h2>隐私说明</h2>
+<p>本仓库只包含代码与文档，<strong>不包含任何个人数据</strong>：没有邮箱地址、授权码、API Key、餐盘照片或饮食记录。</p>
+<p>运行时要注意两点：</p>
+<ul><li>餐盘照片会经过你的邮箱，并上传到你配置的视觉模型服务（默认是火山方舟）。照片可能带到餐桌环境，请自行确认服务商的隐私政策。</li><li><code>config.json</code>、<code>原图/</code>、<code>原始返回/</code>、CSV 和日志都被 <code>.gitignore</code> 忽略，不要提交到公开仓库。</li></ul>
+<p><code>food_variety.py</code> 里的 <code>ALIAS_MAP</code> / <code>CATEGORY_MAP</code> 只是一份示例映射表（只有菜名，没有日期和份量），请按自己的记录补充。</p>
+<h2>License</h2>
+<p>MIT</p></div>
+  <aside class="side">
+    <div class="box">
+      <h3>文件（8）</h3>
+      <ul class="tree"><li><a href="#" data-repo="diet-photo-mail-csv" data-file=".gitignore" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/.gitignore">.gitignore</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="LICENSE" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/LICENSE">LICENSE</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="README.md" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/README.md">README.md</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="autostart.vbs" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/autostart.vbs">autostart.vbs</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="config.example.json" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/config.example.json">config.example.json</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="diet_mail.py" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/diet_mail.py">diet_mail.py</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="food_variety.py" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/food_variety.py">food_variety.py</a></li><li><a href="#" data-repo="diet-photo-mail-csv" data-file="monitor.pyw" data-raw="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/monitor.pyw">monitor.pyw</a></li></ul>
+      <p class="hint">点文件名可在线预览（源码实时读取自 GitHub）；完整文件与提交历史请到仓库查看。</p>
+      <a class="btn" href="https://raw.githubusercontent.com/cnGRT/diet-photo-mail-csv/main/README.md" target="_blank" rel="noopener">下载 README</a>
+      <a class="btn" style="display:block;margin-top:8px;text-align:center" href="https://github.com/cnGRT/diet-photo-mail-csv" target="_blank" rel="noopener">在 GitHub 查看仓库 ↗</a>
+    </div>
+    <div class="box soft">
+      <h3>协议</h3>
+      <p>MIT。可自由使用、修改、商用，保留版权声明即可。</p>
+    </div>
+  </aside>
+</section>
+<section class="viewer" id="viewer" hidden>
+  <div class="vhead"><span id="vtitle"></span><button id="vclose">关闭 ✕</button></div>
+  <pre id="vcode"></pre>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
