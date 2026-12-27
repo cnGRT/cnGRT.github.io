@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple 健康导出解析器 · 2026 开源工具集</title>
+<meta name="description" content="2026 年做的 3 个通用小工具，已脱敏，公开可复用。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span> 2026 开源工具集</a>
+  <nav><a href="index.html" class="">首页</a><a href="#privacy">隐私说明</a></nav>
+</header>
+
+<section class="phead">
+  <a class="back" href="index.html">← 返回首页</a>
+  <div class="kicker">apple-health-export-parser</div>
+  <h1>Apple 健康导出解析器</h1>
+  <p class="lede">把 Apple 健康的 export.xml 拆成 30+ 张结构化 CSV</p>
+  <div class="tags"><span>Python</span><span>stdlib</span><span>数据归档</span></div>
+</section>
+<section class="cols">
+  <div class="readme"><h1>Apple Health Export Parser</h1>
+<p>把 Apple「健康」App 官方导出包（<code>导出.xml</code>）拆解成一套结构化 CSV 的纯标准库脚本。</p>
+<p>不依赖任何第三方包，不联网，只读取本机文件。适合需要长期归档、按日分析或导入 Excel / Python 做二次分析的人。</p>
+<h2>特性</h2>
+<ul><li>一次运行输出 30+ 张 CSV：每日汇总、9 类每日指标、19 种记录类型的逐条明细、体能训练与运动路线</li><li>自动处理多来源重复、心率去重、睡眠按醒来日归属、跨午夜耳机时长拆分</li><li>CSV 为 UTF-8 带 BOM，Excel 双击直接打开</li><li>附带生成一份 <code>00-说明.md</code> 字段索引（不含任何数据内容）</li></ul>
+<h2>用法</h2>
+<pre class='code'><code># 目录结构
+your-folder/
+├── 05-原始导出/导出.xml       &lt;- 从 iPhone 导出的原始文件
+└── parse_export.py
+
+# 运行
+python parse_export.py</code></pre>
+<p>主来源设备名默认是 <code>iPhone</code>，若你的导出里设备名不同：</p>
+<pre class='code'><code>set HEALTH_PRIMARY_SOURCE=你的设备名        # Windows
+set HEALTH_SECONDARY_SOURCE=另一个来源名    # 可选
+python parse_export.py</code></pre>
+<p><code>TYPE_META</code> 字典里可增删需要拆解的记录类型；<code>PRIMARY_SOURCE</code> 决定每日汇总表取哪个来源。</p>
+<h2>输出</h2>
+<table><thead><tr><th>目录</th><th>内容</th></tr></thead><tbody><tr><td><code>01-每日健康汇总.csv</code></td><td>步数、活动能量、静息能量、距离、爬楼、步行指标、心率、睡眠、耳机时长</td></tr><tr><td><code>02-每日指标/</code></td><td>每类指标单独的每日表（含分来源列）</td></tr><tr><td><code>03-分类明细/</code></td><td>全量逐条记录 + 心率去重表</td></tr><tr><td><code>04-运动与身体/</code></td><td>体能训练明细、活动摘要、身体测量、体能指标、运动路线</td></tr></tbody></table>
+<p>字段口径、时区与空值规则见脚本生成的 <code>00-说明.md</code> 与 README 中的说明。</p>
+<h2>隐私说明</h2>
+<p>本仓库只包含代码与文档，<strong>不包含任何个人数据</strong>。运行时生成的 CSV / 图形文件默认被 <code>.gitignore</code> 忽略，请勿把数据文件、日志原文件或包含身份信息的文件提交到公开仓库。</p>
+<h2>License</h2>
+<p>MIT</p></div>
+  <aside class="side">
+    <div class="box">
+      <h3>文件（4）</h3>
+      <ul class="tree"><li><a href="#" data-repo="apple-health-export-parser" data-file=".gitignore">.gitignore</a></li><li><a href="#" data-repo="apple-health-export-parser" data-file="LICENSE">LICENSE</a></li><li><a href="#" data-repo="apple-health-export-parser" data-file="README.md">README.md</a></li><li><a href="#" data-repo="apple-health-export-parser" data-file="parse_export.py">parse_export.py</a></li></ul>
+      <p class="hint">点文件名可在线预览，右键另存或点下方按钮下载。</p>
+      <a class="btn" href="files/apple-health-export-parser/README.md" download>下载 README</a>
+    </div>
+    <div class="box soft">
+      <h3>协议</h3>
+      <p>MIT。可自由使用、修改、商用，保留版权声明即可。</p>
+    </div>
+  </aside>
+</section>
+<section class="viewer" id="viewer" hidden>
+  <div class="vhead"><span id="vtitle"></span><button id="vclose">关闭 ✕</button></div>
+  <pre id="vcode"></pre>
+</section>
+
+<footer class="foot">
+  <span>MIT License · 2026</span>
+  <span>只包含代码与文档，不包含任何个人数据</span>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
