@@ -1,0 +1,26 @@
+{
+  "apple-health-export-parser": [
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "parse_export.py"
+  ],
+  "log-error-summarizer": [
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "log_error_summary.py"
+  ],
+  "visio-flowchart-generator": [
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "examples/division-flowchart.svg",
+    "examples/make_flowchart_macro.bas",
+    "examples/multiplication-flowchart.svg",
+    "gen_vba.py",
+    "gen_vsdx2.py",
+    "make_visio_flowcharts.py",
+    "make_vsdx.py"
+  ]
+}
